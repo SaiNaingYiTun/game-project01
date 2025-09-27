@@ -1,6 +1,7 @@
 package gdd.sprite;
 
 import java.awt.Image;
+import java.awt.Rectangle;
 
 abstract public class Sprite {
 
@@ -12,6 +13,7 @@ abstract public class Sprite {
     protected int x;
     protected int y;
     protected int dx;
+    protected int dy;
 
     public Sprite() {
         visible = true;
@@ -45,7 +47,7 @@ abstract public class Sprite {
         }
     }
 
-    protected void setVisible(boolean visible) {
+    public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
@@ -80,4 +82,13 @@ abstract public class Sprite {
     public boolean isDying() {
         return this.dying;
     }
+
+    // In Sprite.java, add this method:
+    public Rectangle getBounds() {
+        if (image != null) {
+            return new Rectangle(x, y, image.getWidth(null), image.getHeight(null));
+        } else {
+            return new Rectangle(x, y, 0, 0);
+         }
+}
 }

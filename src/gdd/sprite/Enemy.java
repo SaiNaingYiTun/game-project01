@@ -2,6 +2,7 @@ package gdd.sprite;
 
 import static gdd.Global.*;
 import javax.swing.ImageIcon;
+import java.awt.Rectangle;
 
 public class Enemy extends Sprite {
 
@@ -31,43 +32,23 @@ public class Enemy extends Sprite {
     public void act(int direction) {
 
         this.x += direction;
-    }
-/* 
-    public Bomb getBomb() {
 
-        return bomb;
-    }
-
-    public class Bomb extends Sprite {
-
-        private boolean destroyed;
-
-        public Bomb(int x, int y) {
-
-            initBomb(x, y);
-        }
-
-        private void initBomb(int x, int y) {
-
-            setDestroyed(true);
-
-            this.x = x;
-            this.y = y;
-
-            var bombImg = "src/images/bomb.png";
-            var ii = new ImageIcon(bombImg);
-            setImage(ii.getImage());
-        }
-
-        public void setDestroyed(boolean destroyed) {
-
-            this.destroyed = destroyed;
-        }
-
-        public boolean isDestroyed() {
-
-            return destroyed;
+        if(this.y >BOARD_HEIGHT-ALIEN_HEIGHT){
+            setVisible(visible = false);
         }
     }
-*/
+    public boolean hasReachedBottom() {
+        return this.y > BOARD_HEIGHT - ALIEN_HEIGHT;
+    }
+
+    // In Enemy.java, add getBounds() method if missing:
+    @Override
+    public Rectangle getBounds() {
+        if (getImage() != null) {
+            return new Rectangle(x, y, getImage().getWidth(null), getImage().getHeight(null));
+        } else {
+             return new Rectangle(x, y, ALIEN_WIDTH, ALIEN_HEIGHT);
+        }
+}
+
 }

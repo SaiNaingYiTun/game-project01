@@ -11,13 +11,16 @@ import javax.swing.ImageIcon;
 
 
 public class SpeedUp extends PowerUp {
+    private static final int MAX_LEVEL =4;
 
     public SpeedUp(int x, int y) {
         super(x, y);
         // Set image
         ImageIcon ii = new ImageIcon(IMG_POWERUP_SPEEDUP);
-        var scaledImage = ii.getImage().getScaledInstance(ii.getIconWidth() ,
-                ii.getIconHeight() ,
+        // Scale the image to fit the power-up size
+        var scaledImage = ii.getImage().getScaledInstance
+        (       ii.getIconWidth() /5,
+                ii.getIconHeight() /5,
                 java.awt.Image.SCALE_SMOOTH);
         setImage(scaledImage);
     }
@@ -30,7 +33,12 @@ public class SpeedUp extends PowerUp {
 
     public void upgrade(Player player) {
         // Upgrade the player with speed boost
-        player.setSpeed(player.getSpeed() + 4); // Increase player's speed by 1
+        //player.setSpeed(player.getSpeed() + 4); // Increase player's speed by 1
+        
+        player.upgradeSpeed();
+        this.die();
+        
+
         this.die(); // Remove the power-up after use
     }
 

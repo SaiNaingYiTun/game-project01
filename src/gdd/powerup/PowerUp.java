@@ -13,6 +13,7 @@ abstract public class PowerUp extends Sprite {
     PowerUp(int x, int y) {
         this.x = x;
         this.y = y;
+        setVisible(true);
     }
 
     abstract public void upgrade(Player player);
